@@ -1,5 +1,5 @@
 import pytest
-from httpx import Client
+from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 from app.core.db import SessionLocal, engine
 from app.models.base import Base
@@ -25,8 +25,7 @@ def db() -> Session:
 
 @pytest.fixture
 def client():
-    with Client(app=app, base_url="http://test") as c:
-        yield c
+    return TestClient(app)
 
 
 def test_index_returns_empty_list(client):
